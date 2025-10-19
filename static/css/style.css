@@ -1,0 +1,241 @@
+/* General app layout */
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.app-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sidebar styling */
+.sidebar {
+  background-color: var(--bs-gray-900);
+  height: 100%;
+  overflow-y: auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar .container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* Main content area */
+.content-area {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3D visualization container */
+#visualization-container {
+  flex: 1; 
+  position: relative;
+  background-color: var(--bs-gray-800);
+  overflow: hidden;
+}
+
+/* 2D charts container */
+#charts-container {
+  height: 250px;
+  background-color: var(--bs-gray-800);
+  overflow: hidden;
+}
+
+.chart {
+  height: 100%;
+  background-color: var(--bs-gray-900);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+/* TEA Lab styling */
+.tea-lab-logo {
+  transition: transform 0.3s ease;
+}
+.tea-lab-logo:hover {
+  transform: scale(1.05);
+}
+
+/* Control panel styling */
+.control-panel {
+  background-color: var(--bs-gray-800);
+  border-radius: 0.25rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.control-panel h5 {
+  margin-top: 0;
+  color: var(--bs-info);
+}
+
+/* Time display */
+.time-display {
+  font-family: monospace;
+  font-weight: bold;
+}
+
+/* Trajectory list styling */
+.trajectory-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  margin-bottom: 0.25rem;
+  background-color: var(--bs-gray-800);
+  border-radius: 0.25rem;
+}
+
+.color-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  margin: 0 0.5rem;
+}
+
+/* Data table styling */
+#data-table {
+  font-size: 0.9rem;
+}
+
+#data-table td:first-child {
+  font-weight: bold;
+  color: var(--bs-light);
+}
+
+/* View controls */
+.view-controls {
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.view-controls:hover {
+  opacity: 1;
+}
+
+/* Footer styling */
+.text-muted {
+  color: var(--bs-gray-600) !important;
+}
+
+/* Server Data Browser Styling */
+.file-view-container {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+#file-list-container table {
+  margin-bottom: 0;
+}
+
+#file-list-container .file-row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#file-list-container .file-row:hover {
+  background-color: var(--bs-gray-200);
+}
+
+#file-list-container .file-row.selected {
+  background-color: var(--bs-primary-bg-subtle);
+}
+
+/* Grid view styling */
+.file-grid-item {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.file-grid-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.file-grid-item.selected {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 2px var(--bs-primary);
+}
+
+.file-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Selected files list styling */
+#selected-files-list {
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.selected-file-badge {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--bs-primary-bg-subtle);
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.selected-file-badge .remove-selected {
+  margin-left: 0.5rem;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.selected-file-badge .remove-selected:hover {
+  opacity: 1;
+}
+
+/* File preview styling */
+.preview-content {
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 0.875rem;
+  background-color: var(--bs-gray-100);
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+}
+
+/* Search highlight styling */
+.highlight-match {
+  background-color: rgba(255, 255, 0, 0.3);
+  padding: 0 0.2rem;
+  border-radius: 0.2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    height: auto;
+    max-height: 40vh;
+  }
+  
+  .content-area {
+    height: 60vh;
+  }
+  
+  #charts-container {
+    height: 150px;
+  }
+  
+  .file-view-container {
+    max-height: 300px;
+  }
+  
+  #selected-files-list {
+    max-height: 80px;
+  }
+  
+  .preview-content {
+    max-height: 200px;
+  }
+}
